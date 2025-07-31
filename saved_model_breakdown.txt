@@ -5,6 +5,11 @@
 5. Relative 5-point selector **Best Model**
 6. Relative 5-point selector w/ Angular Loss and Symmetric Dataset
 7. Copy of Model 5, Resumed Training @ Epoch 46 with Symmetric Dataset; Loss 5.11 >
-8.
-9.
+8. New Model, left/right points (non flipped). Added orthogonality term to loss function and removed angular term. Increased conv1 layer dimensions; total param 1.5m >> ~3.8m
+9. Copy of Model 8 with added equidistant loss term w/ lambda 0.15, Increased lambda_orthogonality 0.1 > 0.15; Resumed Training @ Epoch 34; Loss 5.46
 10.
+
+
+
+I can be so troublesome:
+11588, 11980, 11585
