@@ -1,16 +1,15 @@
 setup_CLI_commands = '''
-!pip install numpy torch open3d
+!pip install numpy torch trimesh
 
 I think that's all the necessary packages for running on CPU...
 '''
 
 import argparse
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
-import open3d as o3d
+import trimesh
 
 from KneeKeypointModel import KneeKeypointModel
 
@@ -28,13 +27,13 @@ def predict_keypoints_from_stl(model_path: str,
     model.to(device)
     model.eval()
 
-    mesh = o3d.io.read_triangle_mesh(stl_file) # read input mesh in
-    if len(mesh.vertices) == 0:
+    # Using trimesh now :)
+    mesh = trimesh.load(stl_file)
+    if mesh.vertices.shape[0] == 0:
         raise ValueError(f"Failed to load mesh: {stl_file}")
     
     num_sample_points = max_points * 2  # over-sample
-    pcd = mesh.sample_points_uniformly(number_of_points=num_sample_points)
-    points = np.asarray(pcd.points)
+    points, _ = trimesh.sample.sample_surface(mesh, num_sample_points)
 
     if len(points) < max_points:
         print(f"Warning: Only {len(points)} points sampled.")
@@ -67,7 +66,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Generate keypoint coordinates from Knee 3D model.")
     parser.add_argument("model_path", type=str, help="Path to the trained model (.pth file).")
-    parser.add_argument("pdf_path", type=str, help="Path to the input PDF file.")
+    parser.add_argument("mesh_path", type=str, help="Path to the input PDF file.")
     parser.add_argument("--num_keypoints", type=int, default=5, help="Number of keypoints the model predicts.")
     parser.add_argument("--max_points", type=int, default=8192, help="Maximum number of points to sample from the mesh.")
     parser.add_argument("--device", type=str, default='cpu', help="Computation device ('cpu' or 'cuda').")
@@ -76,7 +75,7 @@ if __name__ == "__main__":
     
     predicted_coords = predict_keypoints_from_stl(
         model_path=args.model_path,
-        stl_file=args.pdf_path,
+        stl_file=args.mesh_path,
         num_keypoints=args.num_keypoints,
         max_points=args.max_points,
         device=args.device
