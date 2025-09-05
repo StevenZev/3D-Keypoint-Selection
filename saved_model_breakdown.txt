@@ -7,7 +7,8 @@
 7. Copy of Model 5, Resumed Training @ Epoch 46 with Symmetric Dataset; Loss 5.11 >
 8. New Model, left/right points (non flipped). Added orthogonality term to loss function and removed angular term. Increased conv1 layer dimensions; total param 1.5m >> ~3.8m
 9. Copy of Model 8 with added equidistant loss term w/ lambda 0.15, Increased lambda_orthogonality 0.1 > 0.15; Resumed Training @ Epoch 34; Loss 5.46
-10.
+10(v.0). In-training with proper data organization
+10(v.1). In-training with forced checkpoint of 10(v.0) to pause training 
 
 
 
