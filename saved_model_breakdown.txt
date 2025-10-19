@@ -11,7 +11,9 @@
 10(v.0). In-training with proper data organization
 10(v.1). In-training with forced checkpoint of 10(v.0) to pause training <<< Best model so far...
 11. Buffed model param count and methodolgy; training w/ AMP. Loss leveled out but accuracy seems poor.
-
+12. AMP Toggle on/off
+13. Major Rework: added surface normals, fixed sample pooling, AMP + Cashed NPY Dataloader, Gaussian Loss and validity checking/masking.
+13(v.1). Balanced train/test split and retrained (that's it)
 
 
 I can be so troublesome:
